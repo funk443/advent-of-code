@@ -10,37 +10,16 @@ package main
 import (
 	"fmt"
 	"github.com/funk443/advent-of-code/internal"
-	"io"
-	"os"
 	"strconv"
-	"strings"
 )
 
 func main() {
-	bytez, err := io.ReadAll(os.Stdin)
-	if err != nil {
-		internal.ReportErr("ERROR: failed to read stdin: %v\n", err)
-		return
-	}
-
-	puzzle := strings.TrimSpace(string(bytez))
-
-	ans, err := solve1(puzzle)
-	if err != nil {
-		internal.ReportErr("ERROR: failed to solve part 1: %v\n", err)
-		return
-	}
-	fmt.Println(ans)
-
-	ans, err = solve2(puzzle)
-	if err != nil {
-		internal.ReportErr("ERROR: failed to solve part 2: %v\n", err)
-		return
-	}
-	fmt.Println(ans)
+	internal.ReadAndSolve(solve1, solve2)
 }
 
-func solve1(puzzle string) (string, error) {
+func solve1(puzz []string) (string, error) {
+	puzzle := puzz[0]
+
 	level := 0
 	for _, r := range puzzle {
 		switch r {
@@ -58,7 +37,9 @@ func solve1(puzzle string) (string, error) {
 	return strconv.Itoa(level), nil
 }
 
-func solve2(puzzle string) (string, error) {
+func solve2(puzz []string) (string, error) {
+	puzzle := puzz[0]
+
 	level := 0
 	for i, r := range puzzle {
 		if level == -1 {

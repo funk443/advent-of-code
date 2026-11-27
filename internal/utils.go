@@ -9,9 +9,36 @@ package internal
 
 import (
 	"fmt"
+	"io"
 	"os"
+	"strings"
 )
 
-func ReportErr(format string, a ...any) {
-	fmt.Fprintf(os.Stderr, format, a...)
+type Solver func([]string) (string, error)
+
+func Solve(puzzle []string, solvers ...Solver) {
+	for i, s := range solvers {
+		ans, err := s(puzzle)
+		if err != nil {
+			fmt.Fprintf(os.Stderr, "ERROR: failed to solve part %d: %v\n", i, err)
+			continue
+		}
+
+		fmt.Println(ans)
+	}
+}
+
+func ReadAndSolve(solvers ...Solver) {
+	bytez, err := io.ReadAll(os.Stdin)
+	if err != nil {
+		fmt.Fprintf(os.Stderr, "ERROR: failed to read from stdin: %v\n", err)
+		return
+	}
+
+	puzzle := strings.Split(string(bytez), "\n")
+	for i, s := range puzzle {
+		puzzle[i] = strings.TrimSpace(s)
+	}
+
+	Solve(puzzle, solvers...)
 }
