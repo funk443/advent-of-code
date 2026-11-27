@@ -14,6 +14,7 @@ import (
 	"strings"
 )
 
+type Preprocessor func([]string) ([]string, error)
 type Solver func([]string) (string, error)
 
 func Solve(puzzle []string, solvers ...Solver) {
@@ -28,7 +29,7 @@ func Solve(puzzle []string, solvers ...Solver) {
 	}
 }
 
-func ReadAndSolve(solvers ...Solver) {
+func ReadAndSolve(preproc Preprocessor, solvers ...Solver) {
 	bytez, err := io.ReadAll(os.Stdin)
 	if err != nil {
 		stderr("ERROR: failed to read from stdin: %v", err)
@@ -47,6 +48,16 @@ func ReadAndSolve(solvers ...Solver) {
 	if len(puzzle) <= 0 {
 		stderr("ERROR: input is empty")
 		return
+	}
+
+	if preproc != nil {
+		puzz, err := preproc(puzzle)
+		if err != nil {
+			stderr("ERROR: failed to run input preprocessor: %v", err)
+			return
+		}
+
+		puzzle = puzz
 	}
 
 	Solve(puzzle, solvers...)

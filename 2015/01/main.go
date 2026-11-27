@@ -14,7 +14,7 @@ import (
 )
 
 func main() {
-	internal.ReadAndSolve(solve1, solve2)
+	internal.ReadAndSolve(nil, solve1, solve2)
 }
 
 func solve1(puzz []string) (string, error) {
