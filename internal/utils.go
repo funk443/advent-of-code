@@ -14,21 +14,35 @@ import (
 	"strings"
 )
 
-type Solver func([]string) (string, error)
-
-func Solve(puzzle []string, solvers ...Solver) {
-	for i, s := range solvers {
-		ans, err := s(puzzle)
-		if err != nil {
-			stderr("ERROR: failed to solve part %d: %v", i, err)
-			continue
-		}
-
-		fmt.Println(ans)
-	}
+type Solver interface {
+	ProcessPuzzle([]string) error
+	Solve1() (string, error)
+	Solve2() (string, error)
 }
 
-func ReadAndSolve(solvers ...Solver) {
+func Solve(puzzle []string, s Solver) {
+	err := s.ProcessPuzzle(puzzle)
+	if err != nil {
+		stderr("ERROR: failed to process puzzle: %v", err)
+		return
+	}
+
+	ans, err := s.Solve1()
+	if err != nil {
+		stderr("ERROR: failed to solve part 1: %v", err)
+		return
+	}
+	fmt.Println(ans)
+
+	ans, err = s.Solve2()
+	if err != nil {
+		stderr("ERROR: failed to solve part 2: %v", err)
+		return
+	}
+	fmt.Println(ans)
+}
+
+func ReadAndSolve(s Solver) {
 	bytez, err := io.ReadAll(os.Stdin)
 	if err != nil {
 		stderr("ERROR: failed to read from stdin: %v", err)
@@ -49,7 +63,7 @@ func ReadAndSolve(solvers ...Solver) {
 		return
 	}
 
-	Solve(puzzle, solvers...)
+	Solve(puzzle, s)
 }
 
 func stderr(format string, a ...any) {

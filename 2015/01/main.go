@@ -13,15 +13,24 @@ import (
 	"strconv"
 )
 
-func main() {
-	internal.ReadAndSolve(solve1, solve2)
+type solver struct {
+	puzzle string
 }
 
-func solve1(puzz []string) (string, error) {
-	puzzle := puzz[0]
+var _ internal.Solver = (*solver)(nil)
 
+func main() {
+	internal.ReadAndSolve(&solver{})
+}
+
+func (s *solver) ProcessPuzzle(raw []string) error {
+	s.puzzle = raw[0]
+	return nil
+}
+
+func (s *solver) Solve1() (string, error) {
 	level := 0
-	for _, r := range puzzle {
+	for _, r := range s.puzzle {
 		switch r {
 		case '(':
 			level++
@@ -37,11 +46,9 @@ func solve1(puzz []string) (string, error) {
 	return strconv.Itoa(level), nil
 }
 
-func solve2(puzz []string) (string, error) {
-	puzzle := puzz[0]
-
+func (s *solver) Solve2() (string, error) {
 	level := 0
-	for i, r := range puzzle {
+	for i, r := range s.puzzle {
 		if level == -1 {
 			return strconv.Itoa(i), nil
 		}
