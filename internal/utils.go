@@ -20,7 +20,7 @@ func Solve(puzzle []string, solvers ...Solver) {
 	for i, s := range solvers {
 		ans, err := s(puzzle)
 		if err != nil {
-			fmt.Fprintf(os.Stderr, "ERROR: failed to solve part %d: %v\n", i, err)
+			stderr("ERROR: failed to solve part %d: %v", i, err)
 			continue
 		}
 
@@ -31,7 +31,7 @@ func Solve(puzzle []string, solvers ...Solver) {
 func ReadAndSolve(solvers ...Solver) {
 	bytez, err := io.ReadAll(os.Stdin)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "ERROR: failed to read from stdin: %v\n", err)
+		stderr("ERROR: failed to read from stdin: %v", err)
 		return
 	}
 
@@ -45,9 +45,13 @@ func ReadAndSolve(solvers ...Solver) {
 	}
 
 	if len(puzzle) <= 0 {
-		fmt.Fprintf(os.Stderr, "input is empty\n")
+		stderr("ERROR: input is empty")
 		return
 	}
 
 	Solve(puzzle, solvers...)
+}
+
+func stderr(format string, a ...any) {
+	fmt.Fprintf(os.Stderr, format+"\n", a...)
 }
