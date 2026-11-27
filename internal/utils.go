@@ -35,9 +35,13 @@ func ReadAndSolve(solvers ...Solver) {
 		return
 	}
 
-	puzzle := strings.Split(string(bytez), "\n")
-	for i, s := range puzzle {
-		puzzle[i] = strings.TrimSpace(s)
+	lines := strings.Split(string(bytez), "\n")
+	puzzle := []string{}
+	for _, line := range lines {
+		s := strings.TrimSpace(line)
+		if s != "" {
+			puzzle = append(puzzle, s)
+		}
 	}
 
 	Solve(puzzle, solvers...)
