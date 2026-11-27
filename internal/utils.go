@@ -44,5 +44,10 @@ func ReadAndSolve(solvers ...Solver) {
 		}
 	}
 
+	if len(puzzle) <= 0 {
+		fmt.Fprintf(os.Stderr, "input is empty\n")
+		return
+	}
+
 	Solve(puzzle, solvers...)
 }
