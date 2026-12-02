@@ -14,6 +14,8 @@ import (
 	"strconv"
 )
 
+const numColors = 6
+
 type solver struct {
 	instructions []int
 }
@@ -52,12 +54,12 @@ func (s *solver) ProcessPuzzle(raw []string) error {
 func (s *solver) Solve1() (string, error) {
 	traveled := 0
 	for _, x := range s.instructions {
-		rem := traveled % 6
+		rem := traveled % numColors
 		switch {
 		case rem == x:
-			traveled += 6
+			traveled += numColors
 		case rem > x:
-			traveled += 6 - rem + x
+			traveled += numColors - rem + x
 		default:
 			traveled += x - rem
 		}
@@ -70,7 +72,7 @@ func (s *solver) Solve2() (string, error) {
 	colors := map[int]struct{}{}
 	for _, x := range s.instructions {
 		if x == 0 {
-			colors[6] = struct{}{}
+			colors[numColors] = struct{}{}
 		} else {
 			colors[x] = struct{}{}
 		}
@@ -87,5 +89,5 @@ func (s *solver) Solve2() (string, error) {
 		correction += colorDists[i-1] - colorDists[i]
 	}
 
-	return strconv.Itoa(len(s.instructions)*6 + correction), nil
+	return strconv.Itoa(len(s.instructions)*numColors + correction), nil
 }
